@@ -4,7 +4,7 @@
       {%- if settings.logo != blank -%}
         <img src="{{ settings.logo | image_url: width: 80 }}" alt="{{ shop.name | escape }}" class="site-nav__logo" width="40" height="40">
       {%- else -%}
-        <div class="site-nav__logo" style="background:var(--surface-2);border:1px solid var(--silver-500);"></div>
+        <img src="{{ 'echelon-logo.jpeg' | asset_url }}" alt="{{ shop.name | escape }}" class="site-nav__logo" width="40" height="40">
       {%- endif -%}
       <div class="site-nav__brand-text">
         <div class="site-nav__brand-name">{{ settings.brand_name | default: 'ECHELON GADGETS' }}</div>
@@ -57,7 +57,7 @@
       {%- if settings.logo != blank -%}
         <img src="{{ settings.logo | image_url: width: 80 }}" alt="{{ shop.name | escape }}" class="nav-drawer__logo" width="36" height="36">
       {%- else -%}
-        <div class="nav-drawer__logo" style="background:var(--surface-2);border:1px solid var(--silver-500);"></div>
+        <img src="{{ 'echelon-logo.jpeg' | asset_url }}" alt="{{ shop.name | escape }}" class="nav-drawer__logo" width="36" height="36">
       {%- endif -%}
       <div>
         <div class="nav-drawer__brand-name">{{ settings.brand_name | default: 'ECHELON GADGETS' }}</div>

@@ -56,6 +56,20 @@ store. Previously the primary menu was hidden under 1024px with no replacement.
 
 **Notes**
 - No breaking changes. Existing settings, blocks, and sections are untouched.
-- Browser verification of rendered output requires a Shopify development store,
-  since Liquid does not render outside Shopify. Markup, CSS, and JS were
-  validated statically (JSON, schema, JS syntax, em dash scan).
+
+#### Task 1.1 follow-up fixes (2026-05-15)
+
+- **Fixed** the hamburger toggle appearing on desktop next to the full menu.
+  The hide rule `.nav-drawer-toggle` (specificity 0,1,0) was outweighed by the
+  pre-existing `.site-nav__actions button` rule (0,1,1), and media queries do
+  not add specificity. The toggle display rules are now scoped as
+  `.site-nav__actions .nav-drawer-toggle` (0,2,0) so the breakpoint behaviour
+  is correct: toggle hidden at and above 1024px, shown below.
+- **Changed** the logo fallback in `sections/header.liquid` (nav and drawer)
+  and `sections/footer.liquid`: when no logo is set in theme settings, the
+  bundled `assets/echelon-logo.jpeg` is shown instead of an empty placeholder
+  box, so the theme looks complete out of the box.
+- Verified the header in a headless Chromium harness across both breakpoints:
+  desktop (1280px) hides the toggle and shows the menu; mobile (390px) shows
+  the toggle and hides the menu; the drawer opens, traps focus, locks body
+  scroll, closes on ESC with focus restored, and closes on backdrop tap.

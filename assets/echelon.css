@@ -194,7 +194,7 @@ body::before {
 @media (min-width: 1280px) { .site-nav__search-text { display: inline; } }
 
 /* ============== MOBILE NAV DRAWER ============== */
-.nav-drawer-toggle {
+.site-nav__actions .nav-drawer-toggle {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -205,7 +205,7 @@ body::before {
   margin-left: -0.25rem;
 }
 @media (min-width: 1024px) {
-  .nav-drawer-toggle,
+  .site-nav__actions .nav-drawer-toggle,
   .nav-drawer-backdrop,
   .nav-drawer { display: none; }
 }

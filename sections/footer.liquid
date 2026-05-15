@@ -6,7 +6,7 @@
           {%- if settings.logo != blank -%}
             <img src="{{ settings.logo | image_url: width: 96 }}" alt="{{ shop.name | escape }}" class="footer-brand__logo" width="48" height="48">
           {%- else -%}
-            <div class="footer-brand__logo" style="background:var(--surface-2);border:1px solid var(--silver-500);"></div>
+            <img src="{{ 'echelon-logo.jpeg' | asset_url }}" alt="{{ shop.name | escape }}" class="footer-brand__logo" width="48" height="48">
           {%- endif -%}
           <div>
             <div class="footer-brand__name">{{ settings.brand_name | default: 'ECHELON GADGETS' }}</div>
