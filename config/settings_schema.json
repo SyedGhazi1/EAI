@@ -1,0 +1,48 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Echelon Gadgets",
+    "theme_version": "1.0.0",
+    "theme_author": "Echelon AI",
+    "theme_documentation_url": "https://echelonsai.com",
+    "theme_support_url": "https://echelonsai.com"
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Recommended: square, transparent or black background"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Will be scaled to 32x32 pixels"
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "ECHELON GADGETS"
+      },
+      {
+        "type": "text",
+        "id": "brand_sub",
+        "label": "Brand subtitle",
+        "default": "/ A DIVISION OF ECHELON AI"
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "url", "id": "social_x", "label": "X (Twitter) URL" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube URL" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok URL" }
+    ]
+  }
+]

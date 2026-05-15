@@ -1,0 +1,15 @@
+<div class="page-width" style="max-width:32rem;">
+  <h1 class="page-title">{{ 'customer.register.title' | t | upcase }}</h1>
+  {% form 'create_customer' %}
+    {{ form.errors | default_errors }}
+    <label style="display:block;color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;margin:1rem 0 0.5rem;">{{ 'customer.register.first_name' | t | upcase }}</label>
+    <input type="text" name="customer[first_name]" style="width:100%;background:transparent;border:1px solid var(--silver-500);padding:0.75rem;color:var(--silver-200);">
+    <label style="display:block;color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;margin:1rem 0 0.5rem;">{{ 'customer.register.last_name' | t | upcase }}</label>
+    <input type="text" name="customer[last_name]" style="width:100%;background:transparent;border:1px solid var(--silver-500);padding:0.75rem;color:var(--silver-200);">
+    <label style="display:block;color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;margin:1rem 0 0.5rem;">{{ 'customer.register.email' | t | upcase }}</label>
+    <input type="email" name="customer[email]" required style="width:100%;background:transparent;border:1px solid var(--silver-500);padding:0.75rem;color:var(--silver-200);">
+    <label style="display:block;color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;margin:1rem 0 0.5rem;">{{ 'customer.register.password' | t | upcase }}</label>
+    <input type="password" name="customer[password]" required style="width:100%;background:transparent;border:1px solid var(--silver-500);padding:0.75rem;color:var(--silver-200);">
+    <button type="submit" class="btn-primary" style="margin-top:1.5rem;width:100%;justify-content:center;"><span>{{ 'customer.register.submit' | t | upcase }}</span></button>
+  {% endform %}
+</div>

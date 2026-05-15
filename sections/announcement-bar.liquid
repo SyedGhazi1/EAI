@@ -1,0 +1,27 @@
+{%- liquid
+  assign items = section.settings.items | split: '|'
+-%}
+
+<div class="announcement">
+  <div class="marquee-track">
+    {%- for i in (1..2) -%}
+      {%- for item in items -%}
+        <span>{{ item | strip }}</span><span class="sep">/ / /</span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "items",
+      "label": "Announcement items (separate with |)",
+      "default": "FREE WORLDWIDE SHIPPING ON ORDERS OVER $250 | EST. 2012 / ECHELON AI | NEW DROP / NEURAL SIGHT GLASSES NOW SHIPPING | 30-DAY RETURNS / LIFETIME FIRMWARE UPDATES"
+    }
+  ]
+}
+{% endschema %}

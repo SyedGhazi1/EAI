@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "hero": { "type": "hero" },
+    "categories": { "type": "categories" },
+    "featured": { "type": "featured-products" },
+    "editorial": { "type": "editorial" },
+    "stats": { "type": "stats-bar" },
+    "newsletter": { "type": "newsletter" }
+  },
+  "order": ["hero", "categories", "featured", "editorial", "stats", "newsletter"]
+}

@@ -1,0 +1,56 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<div class="page-width">
+  <div class="product-template">
+    <div class="product-template__media">
+      {%- if product.featured_image -%}
+        <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | escape }}" width="600" height="600" style="object-fit:contain;">
+      {%- else -%}
+        <svg width="200" height="200" viewBox="0 0 100 100" fill="none" stroke="var(--silver-400)" stroke-width="1">
+          <rect x="20" y="20" width="60" height="60"/>
+        </svg>
+      {%- endif -%}
+    </div>
+
+    <div class="product-template__info">
+      <div class="section-tag" style="margin-bottom:1rem;">
+        {{ product.type | upcase }} / / / {{ product.vendor | upcase | default: 'ECHELON' }}
+      </div>
+      <h1 class="product-template__title">{{ product.title }}</h1>
+      <div class="product-template__price">{{ current_variant.price | money }}</div>
+
+      <div class="product-template__desc">{{ product.description }}</div>
+
+      {% form 'product', product, class: 'product-template__form' %}
+        {%- if product.has_only_default_variant == false -%}
+          {%- for option in product.options_with_values -%}
+            <label style="display:block;color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;margin-bottom:0.5rem;">{{ option.name | upcase }}</label>
+            <select name="id">
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                  {{ variant.title }} - {{ variant.price | money }}
+                </option>
+              {%- endfor -%}
+            </select>
+          {%- endfor -%}
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- endif -%}
+
+        <label style="display:block;color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;margin:1rem 0 0.5rem;">QUANTITY</label>
+        <input type="number" name="quantity" min="1" value="1">
+
+        <button type="submit" class="btn-primary" {% unless current_variant.available %}disabled{% endunless %} style="width:100%;justify-content:center;margin-top:1rem;">
+          <span>{%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t | upcase }}{%- else -%}{{ 'products.product.sold_out' | t | upcase }}{%- endif -%}</span>
+        </button>
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}

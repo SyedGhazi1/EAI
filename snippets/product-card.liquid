@@ -1,0 +1,34 @@
+{%- liquid
+  assign sku_code = product.metafields.custom.sku_code | default: product.sku
+  if sku_code == blank
+    assign sku_code = 'P-' | append: product.id | slice: -3, 3
+  endif
+  assign tagline = product.metafields.custom.tagline | default: product.description | strip_html | truncate: 70
+  assign badge = product.metafields.custom.badge
+  assign category = product.type | default: product.vendor
+-%}
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-panel">
+    <span class="product-panel__sku">{{ sku_code | upcase }}</span>
+    {%- if badge != blank -%}
+      <span class="product-panel__badge is-{{ badge | downcase }}">{{ badge | upcase }}</span>
+    {%- endif -%}
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.featured_image.alt | escape }}" class="product-panel__image" loading="lazy" width="400" height="400">
+    {%- else -%}
+      <svg class="product-panel__svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="50" y="50" width="100" height="100" rx="4"/>
+        <line x1="60" y1="60" x2="140" y2="140" opacity="0.3"/>
+      </svg>
+    {%- endif -%}
+  </div>
+  <div>
+    <div class="product-card__cat">{{ category | upcase }} / / / {{ product.vendor | upcase | default: 'ECHELON' }}</div>
+    <h3 class="product-card__title">{{ product.title }}</h3>
+    <p class="product-card__desc">{{ tagline }}</p>
+    <div class="product-card__foot">
+      <span class="product-card__price">{{ product.price | money }}</span>
+      <span class="product-card__cta">VIEW &rarr;</span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,51 @@
+{%- liquid
+  assign coll = collections[section.settings.collection]
+  assign products_to_show = section.settings.products_to_show | default: 8
+-%}
+
+<section class="product-section">
+  <div class="container">
+    <div class="product-section__header">
+      <div class="product-section__header-left">
+        <div class="reveal-prod section-tag">{{ section.settings.eyebrow }}</div>
+        <h2 class="reveal-prod product-section__title">{{ section.settings.title }}</h2>
+      </div>
+      <div class="product-section__header-right">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="reveal-prod" style="color:var(--silver-400);margin-bottom:1.5rem;">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+        <a href="{{ coll.url | default: routes.all_products_collection_url }}" class="reveal-prod font-display tracked" style="font-size:0.75rem;font-weight:700;color:var(--silver-300);">{{ section.settings.link_text | default: 'View All Products' | upcase }} &rarr;</a>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      {%- if coll.products.size > 0 -%}
+        {%- for product in coll.products limit: products_to_show -%}
+          {% render 'product-card', product: product, index: forloop.index %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Demo placeholder cards if collection is empty {%- endcomment -%}
+        {%- for i in (1..8) -%}
+          {% render 'product-card-demo', index: i %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FEATURED COLLECTION / / / SS 2026" },
+    { "type": "text", "id": "title", "label": "Title", "default": "THE EDIT." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Eight gadgets picked by our editors. New AI hardware that earned its place by working as advertised, not by marketing budget." },
+    { "type": "collection", "id": "collection", "label": "Collection to feature" },
+    { "type": "range", "id": "products_to_show", "label": "Number of products", "min": 4, "max": 12, "step": 4, "default": 8 },
+    { "type": "text", "id": "link_text", "label": "View all link text", "default": "View All Products" }
+  ],
+  "presets": [
+    { "name": "Featured Products" }
+  ]
+}
+{% endschema %}
