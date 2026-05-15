@@ -1,0 +1,12 @@
+<div class="page-width">
+  <h1 class="page-title">ORDER #{{ order.name }}</h1>
+  <p style="color:var(--silver-400);font-family:var(--mono);">{{ order.created_at | date: '%d.%m.%Y' }} / {{ order.financial_status | upcase }}</p>
+  {%- for item in order.line_items -%}
+    <div class="cart-item">
+      <div></div>
+      <div><h3 class="cart-item__title">{{ item.title }}</h3><p style="color:var(--silver-400);font-size:0.875rem;">{{ item.quantity }} &times; {{ item.price | money }}</p></div>
+      <div style="font-family:var(--display);font-weight:700;color:var(--silver-100);">{{ item.final_line_price | money }}</div>
+    </div>
+  {%- endfor -%}
+  <div class="cart-totals"><div class="cart-totals__price">{{ order.total_price | money }}</div></div>
+</div>

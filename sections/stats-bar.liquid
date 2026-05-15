@@ -1,0 +1,45 @@
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="reveal-stat" {{ block.shopify_attributes }}>
+            <div class="stat__number">{{ block.settings.value }}{%- if block.settings.suffix != blank -%}<small>{{ block.settings.suffix }}</small>{%- endif -%}</div>
+            <div class="stat__label">{{ block.settings.label | upcase }}</div>
+            <div class="stat__desc">{{ block.settings.desc }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats Bar",
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "147" },
+        { "type": "text", "id": "suffix", "label": "Suffix" },
+        { "type": "text", "id": "label", "label": "Label", "default": "PRODUCTS LISTED" },
+        { "type": "text", "id": "desc", "label": "Description", "default": "Tested by our editors before launch" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Stats Bar",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "147", "label": "PRODUCTS LISTED", "desc": "Tested by our editors before launch" } },
+        { "type": "stat", "settings": { "value": "38", "label": "COUNTRIES", "desc": "Free shipping on orders over $250" } },
+        { "type": "stat", "settings": { "value": "2.8k", "label": "VERIFIED REVIEWS", "desc": "Real buyer reviews, no incentives" } },
+        { "type": "stat", "settings": { "value": "4.8", "suffix": "★", "label": "AVERAGE RATING", "desc": "Across all listed products" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

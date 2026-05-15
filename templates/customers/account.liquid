@@ -1,0 +1,18 @@
+<div class="page-width">
+  <h1 class="page-title">YOUR ACCOUNT</h1>
+  <p style="color:var(--silver-300);">{{ customer.name }} / {{ customer.email }}</p>
+  <p><a href="{{ routes.account_logout_url }}" style="color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.15em;">LOGOUT &rarr;</a></p>
+  <h2 style="font-family:var(--display);color:var(--silver-100);margin-top:3rem;">ORDER HISTORY</h2>
+  {%- if customer.orders.size > 0 -%}
+    <table style="width:100%;color:var(--silver-300);border-collapse:collapse;">
+      <thead><tr style="border-bottom:1px solid var(--border);text-align:left;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;color:var(--silver-400);">
+        <th style="padding:1rem 0;">ORDER</th><th>DATE</th><th>STATUS</th><th>TOTAL</th>
+      </tr></thead>
+      <tbody>
+        {%- for order in customer.orders -%}
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:1rem 0;"><a href="{{ order.customer_url }}" style="color:var(--silver-100);">#{{ order.name }}</a></td><td>{{ order.created_at | date: '%d.%m.%Y' }}</td><td>{{ order.financial_status }}</td><td>{{ order.total_price | money }}</td></tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  {%- else -%}<p style="color:var(--silver-500);">No orders yet.</p>{%- endif -%}
+</div>

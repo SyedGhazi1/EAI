@@ -1,0 +1,16 @@
+<div class="page-width">
+  <h1 class="page-title">SEARCH</h1>
+  <form action="{{ routes.search_url }}" method="get" style="margin-bottom:3rem;">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" style="width:100%;max-width:32rem;background:transparent;border:1px solid var(--silver-500);padding:1rem;font-family:var(--mono);color:var(--silver-200);">
+  </form>
+  {%- if search.performed -%}
+    <p style="color:var(--silver-400);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.25em;margin-bottom:2rem;">{{ search.results_count }} RESULTS FOR "{{ search.terms | escape | upcase }}"</p>
+    <div class="product-grid">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}
+          {% render 'product-card', product: item %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

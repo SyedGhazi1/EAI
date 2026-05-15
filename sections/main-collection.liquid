@@ -1,0 +1,35 @@
+<div class="page-width">
+  <div class="collection-header">
+    <div class="section-tag" style="justify-content:center;display:inline-flex;">COLLECTION / / / {{ collection.products_count }} PRODUCTS</div>
+    <h1 class="page-title" style="margin-top:1rem;">{{ collection.title | upcase }}</h1>
+    {%- if collection.description != blank -%}
+      <p style="color:var(--silver-300);max-width:42rem;margin:0 auto;line-height:1.6;">{{ collection.description }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="product-grid">
+    {%- paginate collection.products by 24 -%}
+      {%- if collection.products.size > 0 -%}
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product, index: forloop.index %}
+        {%- endfor -%}
+      {%- else -%}
+        <p style="grid-column:1/-1;text-align:center;color:var(--silver-400);padding:4rem 0;">{{ 'collections.general.no_matches' | t }}</p>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <div style="grid-column:1/-1;display:flex;justify-content:center;gap:1rem;padding:3rem 0;background:var(--bg);">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="btn-secondary">&larr; PREV</a>{%- endif -%}
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="btn-secondary">NEXT &rarr;</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": []
+}
+{% endschema %}

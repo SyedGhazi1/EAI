@@ -1,0 +1,8 @@
+<div class="page-width">
+  <h1 class="page-title">ADDRESSES</h1>
+  {%- for address in customer.addresses -%}
+    <div style="background:var(--surface-1);padding:1.5rem;border:1px solid var(--border);margin-bottom:1rem;color:var(--silver-300);">
+      {{ address | format_address }}
+    </div>
+  {%- endfor -%}
+</div>

@@ -1,0 +1,36 @@
+<section class="newsletter">
+  <div class="newsletter__bg"></div>
+  <div class="newsletter__inner">
+    <div class="reveal-news section-tag" style="justify-content:center;">{{ section.settings.eyebrow }}</div>
+    <h2 class="reveal-news newsletter__title">{{ section.settings.title }}</h2>
+    <p class="reveal-news newsletter__sub">{{ section.settings.body }}</p>
+
+    {% form 'customer', class: 'reveal-news newsletter__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" placeholder="YOUR.EMAIL@ADDRESS.COM" required>
+      <button type="submit" class="btn-primary" style="justify-content:center;">
+        <span>SUBSCRIBE</span>
+        <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      {%- if form.posted_successfully? -%}
+        <p style="color:var(--silver-100);margin-top:1rem;width:100%;">{{ section.settings.success }}</p>
+      {%- endif -%}
+    {% endform %}
+
+    <div class="reveal-news newsletter__meta">{{ section.settings.footer_text }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SIGNAL / / / DROPS WEEKLY" },
+    { "type": "text", "id": "title", "label": "Title", "default": "JOIN THE FREQUENCY." },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Weekly editorial on the AI gadgets that matter, early access to drops, and the occasional unboxing video. No spam. Unsubscribe in one click." },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Subscribed. Welcome to the frequency." },
+    { "type": "text", "id": "footer_text", "label": "Footer metadata", "default": "DELIVERED EVERY THURSDAY" }
+  ],
+  "presets": [ { "name": "Newsletter" } ]
+}
+{% endschema %}

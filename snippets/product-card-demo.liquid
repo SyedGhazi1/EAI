@@ -1,0 +1,100 @@
+{%- liquid
+  case index
+    when 1
+      assign sku = 'N-001'
+      assign badge = 'NEW'
+      assign cat = 'AI GLASSES / / / NEURAL SIGHT'
+      assign title = 'Neural Sight 02'
+      assign desc = 'On-device translation, 12hr battery, 4K capture per eye.'
+      assign price = '$1,299'
+      assign shape = 'glasses'
+    when 2
+      assign sku = 'V-014'
+      assign cat = 'WEARABLES / / / VECTOR'
+      assign title = 'Vector Pendant'
+      assign desc = 'Always-on transcription. End-to-end encrypted. 36hr.'
+      assign price = '$349'
+      assign shape = 'pendant'
+    when 3
+      assign sku = 'A-022'
+      assign badge = 'FLAGSHIP'
+      assign cat = 'AI LAPTOPS / / / APEX'
+      assign title = 'Apex Studio 16"'
+      assign desc = '128GB unified memory, 80 TOPS NPU, 22hr battery.'
+      assign price = '$3,499'
+      assign shape = 'laptop'
+    when 4
+      assign sku = 'S-007'
+      assign cat = 'AI GLASSES / / / SPECTRUM'
+      assign title = 'Spectrum Lens 02'
+      assign desc = 'AR overlay, contextual capture, prescription compatible.'
+      assign price = '$899'
+      assign shape = 'lens'
+    when 5
+      assign sku = 'E-031'
+      assign cat = 'WEARABLES / / / ECHO'
+      assign title = 'Echo Earbuds Pro'
+      assign desc = 'Real-time translation across 40 languages.'
+      assign price = '$279'
+      assign shape = 'buds'
+    when 6
+      assign sku = 'L-018'
+      assign badge = 'DEV'
+      assign cat = 'EDGE COMPUTE / / / LATTICE'
+      assign title = 'Lattice Edge Kit'
+      assign desc = 'Development board, 40 TOPS, runs Llama 3.1 8B locally.'
+      assign price = '$649'
+      assign shape = 'chip'
+    when 7
+      assign sku = 'N-042'
+      assign cat = 'SMART AUDIO / / / NOVA'
+      assign title = 'Nova Speaker'
+      assign desc = 'Ambient AI host, 360 audio, on-device speech.'
+      assign price = '$429'
+      assign shape = 'speaker'
+    when 8
+      assign sku = 'C-009'
+      assign cat = 'DISPLAY / / / CORTEX'
+      assign title = 'Cortex Frame 24"'
+      assign desc = 'Generative art display. Ambient or interactive.'
+      assign price = '$1,099'
+      assign shape = 'frame'
+  endcase
+-%}
+<a href="#" class="product-card">
+  <div class="product-panel">
+    <span class="product-panel__sku">{{ sku }}</span>
+    {%- if badge != blank -%}
+      <span class="product-panel__badge is-{{ badge | downcase }}">{{ badge }}</span>
+    {%- endif -%}
+    <svg class="product-panel__svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+      {%- case shape -%}
+      {%- when 'glasses' -%}
+        <ellipse cx="65" cy="100" rx="35" ry="22"/><ellipse cx="135" cy="100" rx="35" ry="22"/><path d="M100 100 L100 92"/><path d="M30 100 L18 95" stroke-linecap="round"/><path d="M170 100 L182 95" stroke-linecap="round"/><circle cx="65" cy="100" r="3" fill="currentColor"/><circle cx="135" cy="100" r="3" fill="currentColor"/>
+      {%- when 'pendant' -%}
+        <rect x="70" y="60" width="60" height="80" rx="30"/><circle cx="100" cy="85" r="6"/><circle cx="100" cy="115" r="2" fill="currentColor"/><path d="M85 50 Q100 35 115 50" stroke-linecap="round"/>
+      {%- when 'laptop' -%}
+        <path d="M40 130 L160 130 L150 75 L50 75 Z"/><line x1="30" y1="140" x2="170" y2="140"/><rect x="60" y="85" width="80" height="40" rx="2" opacity="0.5"/>
+      {%- when 'lens' -%}
+        <rect x="50" y="80" width="100" height="50" rx="6"/><rect x="60" y="90" width="35" height="30" rx="2" fill="currentColor" opacity="0.15"/><rect x="105" y="90" width="35" height="30" rx="2" fill="currentColor" opacity="0.15"/>
+      {%- when 'buds' -%}
+        <ellipse cx="70" cy="100" rx="15" ry="22"/><ellipse cx="130" cy="100" rx="15" ry="22"/><path d="M70 122 L70 145" stroke-linecap="round"/><path d="M130 122 L130 145" stroke-linecap="round"/>
+      {%- when 'chip' -%}
+        <rect x="50" y="70" width="100" height="60" rx="3"/><rect x="65" y="85" width="25" height="25"/><rect x="100" y="85" width="35" height="10"/>
+      {%- when 'speaker' -%}
+        <circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="35"/><circle cx="100" cy="100" r="20"/><circle cx="100" cy="100" r="6" fill="currentColor"/>
+      {%- when 'frame' -%}
+        <rect x="40" y="50" width="120" height="90" rx="2"/><rect x="50" y="60" width="100" height="70" rx="1" fill="currentColor" opacity="0.1"/><circle cx="100" cy="95" r="12" opacity="0.4"/>
+      {%- endcase -%}
+    </svg>
+  </div>
+  <div>
+    <div class="product-card__cat">{{ cat }}</div>
+    <h3 class="product-card__title">{{ title }}</h3>
+    <p class="product-card__desc">{{ desc }}</p>
+    <div class="product-card__foot">
+      <span class="product-card__price">{{ price }}</span>
+      <span class="product-card__cta">VIEW &rarr;</span>
+    </div>
+  </div>
+</a>

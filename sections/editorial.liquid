@@ -1,0 +1,112 @@
+<section class="editorial">
+  <div class="container">
+    <div class="editorial__grid">
+      <div class="editorial__media">
+        <div class="reveal-ed editorial__media-panel">
+          <div class="corner-tl"></div><div class="corner-tr"></div>
+          <div class="corner-bl"></div><div class="corner-br"></div>
+          {%- if section.settings.image != blank -%}
+            <img src="{{ section.settings.image | image_url: width: 800 }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3rem;">
+          {%- else -%}
+            <svg style="position:absolute;inset:0;margin:auto;width:75%;height:75%;color:var(--silver-200);" viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-width="0.8">
+              <ellipse cx="120" cy="100" rx="70" ry="48"/>
+              <ellipse cx="280" cy="100" rx="70" ry="48"/>
+              <path d="M190 100 Q200 90 210 100"/>
+              <path d="M50 100 Q35 95 25 90" stroke-linecap="round"/>
+              <path d="M350 100 Q365 95 375 90" stroke-linecap="round"/>
+              <line x1="80" y1="80" x2="160" y2="80" opacity="0.4"/>
+              <line x1="80" y1="120" x2="160" y2="120" opacity="0.4"/>
+              <line x1="240" y1="80" x2="320" y2="80" opacity="0.4"/>
+              <line x1="240" y1="120" x2="320" y2="120" opacity="0.4"/>
+              <circle cx="120" cy="100" r="5" fill="currentColor"/>
+              <circle cx="280" cy="100" r="5" fill="currentColor"/>
+              <circle cx="120" cy="100" r="20" opacity="0.3"/>
+              <circle cx="280" cy="100" r="20" opacity="0.3"/>
+            </svg>
+          {%- endif -%}
+          <div style="position:absolute;bottom:1.5rem;left:1.5rem;font-family:var(--mono);font-size:0.625rem;color:var(--silver-400);letter-spacing:0.25em;">
+            <div>FOV: 52&deg;</div>
+            <div>LENS: 4K x2</div>
+          </div>
+          <div style="position:absolute;bottom:1.5rem;right:1.5rem;font-family:var(--mono);font-size:0.625rem;color:var(--silver-400);letter-spacing:0.25em;text-align:right;">
+            <div>WEIGHT: 38G</div>
+            <div>BATTERY: 12HR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial__content">
+        <div class="reveal-ed section-tag">{{ section.settings.eyebrow }}</div>
+        <h2 class="reveal-ed editorial__title">
+          {{ section.settings.title_main }} <span class="silver-400">{{ section.settings.title_alt }}</span>
+        </h2>
+        <p class="reveal-ed editorial__lead">{{ section.settings.lead }}</p>
+        <p class="reveal-ed editorial__body">{{ section.settings.body }}</p>
+        <div class="reveal-ed editorial__ctas">
+          {%- if section.settings.cta_1_text != blank -%}
+            <a href="{{ section.settings.cta_1_link | default: '#' }}" class="btn-primary">
+              <span>{{ section.settings.cta_1_text | upcase }}</span>
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.cta_2_text != blank -%}
+            <a href="{{ section.settings.cta_2_link | default: '#' }}" class="btn-secondary">
+              <span>{{ section.settings.cta_2_text | upcase }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <div class="reveal-ed spec-rail">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'spec' -%}
+              <div class="spec-rail__cell" {{ block.shopify_attributes }}>
+                <div class="spec-rail__label">{{ block.settings.label | upcase }}</div>
+                <div class="spec-rail__value">{{ block.settings.value }}{%- if block.settings.unit != blank -%}<small>{{ block.settings.unit }}</small>{%- endif -%}</div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Feature",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Feature image (optional)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "EDITORIAL / / / ISSUE 04 / / / FLAGSHIP" },
+    { "type": "text", "id": "title_main", "label": "Title (bright)", "default": "NEURAL SIGHT 02." },
+    { "type": "text", "id": "title_alt", "label": "Title (muted)", "default": "A LOOK THROUGH." },
+    { "type": "textarea", "id": "lead", "label": "Lead paragraph", "default": "The second-generation Neural Sight is the closest a consumer AI gadget has come to feeling invisible. Twelve hours of all-day capture, on-device translation in forty languages, and a frame light enough to forget you are wearing." },
+    { "type": "textarea", "id": "body", "label": "Body paragraph", "default": "Our editors tested it across three cities and four production weeks. Read the long-form review on what the second generation gets right, where it still trades performance for size, and how it compares to the category leaders." },
+    { "type": "text", "id": "cta_1_text", "label": "CTA 1 text", "default": "Read the Review" },
+    { "type": "url", "id": "cta_1_link", "label": "CTA 1 link" },
+    { "type": "text", "id": "cta_2_text", "label": "CTA 2 text", "default": "Shop the Product" },
+    { "type": "url", "id": "cta_2_link", "label": "CTA 2 link" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "BATTERY" },
+        { "type": "text", "id": "value", "label": "Value", "default": "12" },
+        { "type": "text", "id": "unit", "label": "Unit", "default": "hr" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Editorial Feature",
+      "blocks": [
+        { "type": "spec", "settings": { "label": "BATTERY", "value": "12", "unit": "hr" } },
+        { "type": "spec", "settings": { "label": "WEIGHT", "value": "38", "unit": "g" } },
+        { "type": "spec", "settings": { "label": "LANGUAGES", "value": "40", "unit": "+" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

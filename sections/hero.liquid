@@ -1,0 +1,106 @@
+<section class="hero">
+  <div class="hero__bg-grid"></div>
+  <div id="hero-canvas" class="hero__canvas"></div>
+  <div class="scan-line"></div>
+
+  <div class="container hero__content">
+    <div class="hero__grid">
+      <div class="hero__left">
+        <div class="reveal section-tag">{{ section.settings.eyebrow }}</div>
+        <h1 class="reveal hero__title">
+          {{ section.settings.title_line_1 }}<br>
+          <span class="hero__title-alt">{{ section.settings.title_line_2 }}</span>
+        </h1>
+        <p class="reveal hero__sub">{{ section.settings.subtitle }}</p>
+        <div class="reveal hero__ctas">
+          {%- if section.settings.cta_primary_text != blank -%}
+            <a href="{{ section.settings.cta_primary_link }}" class="btn-primary">
+              <span>{{ section.settings.cta_primary_text | upcase }}</span>
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.cta_secondary_text != blank -%}
+            <a href="{{ section.settings.cta_secondary_link }}" class="btn-secondary">
+              <span>{{ section.settings.cta_secondary_text | upcase }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="hero__right">
+        <div class="reveal hud-panel">
+          <div class="corner-tl"></div><div class="corner-tr"></div>
+          <div class="corner-bl"></div><div class="corner-br"></div>
+          <div class="hud-panel__label">
+            <span>// LIVE INDEX</span>
+            <span class="silver-200 blink">● TRANSMITTING</span>
+          </div>
+          <div class="hud-panel__rows">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'stat' -%}
+                <div {{ block.shopify_attributes }}>
+                  <span class="hud-panel__rows-label">{{ block.settings.label | upcase }}</span>
+                  <span class="hud-panel__rows-value">{{ block.settings.value }}{%- if block.settings.unit != blank -%}<sub>{{ block.settings.unit }}</sub>{%- endif -%}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="hud-panel__footer">
+            INDEX UPDATED {{ 'now' | date: '%d.%m.%Y / %H:%M' }} UTC<br>
+            NEXT REFRESH IN 00:14:32
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal hero__bottom">
+      <div class="silver-500">SCROLL TO EXPLORE</div>
+      <div class="silver-400" style="display:flex;gap:2rem;">
+        <span><span class="silver-200">04</span> CATEGORIES</span>
+        <span class="silver-500">/</span>
+        <span><span class="silver-200">08</span> FEATURED</span>
+        <span class="silver-500">/</span>
+        <span><span class="silver-200">01</span> EDITORIAL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow tag", "default": "VOLUME 03 / / / SS 2026 COLLECTION" },
+    { "type": "text", "id": "title_line_1", "label": "Title line 1", "default": "THE FUTURE" },
+    { "type": "text", "id": "title_line_2", "label": "Title line 2 (lighter)", "default": "IS WEARABLE." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "A specialty storefront for consumer AI hardware. Voice-first wearables, ambient assistants, edge-inference kits and developer hardware, curated, contextualised, and validated against the noise." },
+    { "type": "text", "id": "cta_primary_text", "label": "Primary CTA text", "default": "Shop the Collection" },
+    { "type": "url", "id": "cta_primary_link", "label": "Primary CTA link" },
+    { "type": "text", "id": "cta_secondary_text", "label": "Secondary CTA text", "default": "Read the Brief" },
+    { "type": "url", "id": "cta_secondary_link", "label": "Secondary CTA link" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "CATEGORIES" },
+        { "type": "text", "id": "value", "label": "Value", "default": "12" },
+        { "type": "text", "id": "unit", "label": "Unit (optional)", "default": "" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "stat", "settings": { "label": "CATEGORIES", "value": "12" } },
+        { "type": "stat", "settings": { "label": "PRODUCTS IN STOCK", "value": "147" } },
+        { "type": "stat", "settings": { "label": "VERIFIED REVIEWS", "value": "2,891" } },
+        { "type": "stat", "settings": { "label": "SHIPPING TO", "value": "38", "unit": "/cc" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
